@@ -1,0 +1,30 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Keranjang</h1>
+{% for i in items %}
+<div class="row">
+  <div><h2>{{ i.name }}</h2>{{ i.price|rp }}, stok {{ i.stock }}</div>
+  <form method="post" action="{{ url_for('update', pid=i.id) }}">
+    <input type="hidden" name="token" value="{{ session.token }}">
+    <input type="number" name="qty" value="{{ i.qty }}" min="1" max="999" aria-label="Jumlah {{ i.name }}">
+    <button>Ubah</button>
+  </form>
+  <strong>{{ i.subtotal|rp }}</strong>
+  <form method="post" action="{{ url_for('update', pid=i.id) }}">
+    <input type="hidden" name="token" value="{{ session.token }}">
+    <button class="plain" name="qty" value="0">Hapus</button>
+  </form>
+</div>
+{% else %}
+<p>Keranjang masih kosong. <a href="{{ url_for('index') }}">Pilih produk</a></p>
+{% endfor %}
+{% if items %}
+<div class="total">
+  <span>Total <strong>{{ total|rp }}</strong></span>
+  <form method="post" action="{{ url_for('checkout') }}">
+    <input type="hidden" name="token" value="{{ session.token }}">
+    <button>Bayar sekarang</button>
+  </form>
+</div>
+{% endif %}
+{% endblock %}

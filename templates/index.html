@@ -1,0 +1,24 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Mau beli apa hari ini?</h1>
+<form class="search">
+  <input name="q" value="{{ q }}" placeholder="Cari produk" aria-label="Cari produk">
+  <button>Cari</button>
+</form>
+<div class="grid">
+  {% for p in products %}
+  <article>
+    <img src="{{ url_for('static', filename='img/' ~ p.image) }}" alt="{{ p.name }}">
+    <h2>{{ p.name }}</h2>
+    <span class="price">{{ p.price|rp }}</span>
+    <p>Stok: {{ p.stock }}</p>
+    <form method="post" action="{{ url_for('add', pid=p.id) }}">
+      <input type="hidden" name="token" value="{{ session.token }}">
+      <button {{ 'disabled' if p.stock < 1 }}>{{ 'Stok habis' if p.stock < 1 else 'Tambah ke keranjang' }}</button>
+    </form>
+  </article>
+  {% else %}
+  <p>Produk tidak ditemukan. Coba kata lain.</p>
+  {% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,34 @@
+:root{--green:#0f5c4a;--yellow:#ffd23f;--bg:#eef5f1;--ink:#14241f;--red:#b3261e}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Figtree,sans-serif}
+h1,h2,.brand,.price{font-family:"Bricolage Grotesque",sans-serif;line-height:1.2}
+h1{font-size:2.2rem}h2{font-size:1.15rem;margin:.4rem 0}
+a{color:var(--green)}
+header{display:flex;flex-wrap:wrap;gap:1rem;align-items:center;justify-content:space-between;padding:1rem 5%;background:var(--green)}
+header a{color:#fff;text-decoration:none}
+.brand{font-size:1.6rem;font-weight:800}
+nav{display:flex;gap:1.2rem}
+.wallet{background:var(--yellow);padding:.4rem 1rem;border-radius:99px}
+.awning{height:18px;background:radial-gradient(circle at 18px 0,var(--green) 18px,transparent 19px) 0 0/36px 18px}
+main{max-width:1000px;margin:auto;padding:1rem 5%}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:1.2rem}
+article,.row,.receipt,.total{background:#fff;border:1px solid #cfe0d8;border-radius:12px;padding:1rem}
+img{width:100%;height:150px;object-fit:contain}
+.price{display:inline-block;background:var(--yellow);padding:.2rem .7rem;font-weight:800;transform:rotate(-2deg)}
+button{background:var(--green);color:#fff;border:0;border-radius:8px;padding:.65rem 1rem;font:600 1rem Figtree,sans-serif;cursor:pointer}
+article button{width:100%}
+button:disabled{background:#8a9a94;cursor:default}
+.plain{background:none;color:var(--red);text-decoration:underline}
+input{padding:.6rem;border:1px solid #9bb5aa;border-radius:8px;font:inherit}
+input[type=number]{width:5rem}
+:focus-visible{outline:3px solid #e08a00;outline-offset:2px}
+.search{display:flex;gap:.5rem;margin-bottom:1.2rem}.search input{flex:1;min-width:0}
+.row,.total{display:flex;flex-wrap:wrap;gap:1rem;align-items:center;justify-content:space-between;margin-bottom:.8rem}
+.total{font-size:1.3rem}
+.receipt{max-width:480px;margin-bottom:1rem}
+ul{list-style:none;padding:0}li{display:flex;justify-content:space-between;gap:1rem}
+.sum{border-top:2px dashed #9bb5aa;font-weight:600;margin-top:.5rem;padding-top:.5rem}
+.msg{padding:.8rem 1rem;border-radius:8px}
+.ok{background:#cdeedd}.error{background:#fbdcda;color:var(--red)}
+footer{text-align:center;padding:2rem}
+@media(max-width:600px){h1{font-size:1.7rem}nav{order:3;width:100%}.row{flex-direction:column;align-items:stretch}}

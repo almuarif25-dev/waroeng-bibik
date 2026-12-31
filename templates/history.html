@@ -1,0 +1,20 @@
+{% extends "base.html" %}
+{% block content %}
+<h1>Riwayat transaksi</h1>
+{% for t, items in data %}
+<section class="receipt">
+  <h2>Transaksi #{{ t.id }}</h2>
+  <p>{{ t.created }}</p>
+  <ul>
+    {% for i in items %}
+    <li><span>{{ i.name }} x {{ i.qty }}</span><span>{{ (i.price * i.qty)|rp }}</span></li>
+    {% endfor %}
+    <li class="sum"><span>Total</span><span>{{ t.total|rp }}</span></li>
+    <li><span>Saldo sebelum</span><span>{{ t.before|rp }}</span></li>
+    <li><span>Saldo sesudah</span><span>{{ t.after|rp }}</span></li>
+  </ul>
+</section>
+{% else %}
+<p>Belum ada transaksi. <a href="{{ url_for('index') }}">Mulai belanja</a></p>
+{% endfor %}
+{% endblock %}

@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Warung Kita</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;800&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+<header>
+  <a class="brand" href="{{ url_for('index') }}">Warung Kita</a>
+  <nav>
+    <a href="{{ url_for('index') }}">Produk</a>
+    <a href="{{ url_for('cart') }}">Keranjang ({{ count }})</a>
+    <a href="{{ url_for('history') }}">Riwayat</a>
+  </nav>
+  <div class="wallet">Saldo <strong>{{ buyer.balance|rp }}</strong></div>
+</header>
+<div class="awning"></div>
+<main>
+  {% for type, msg in get_flashed_messages(with_categories=true) %}
+  <p class="msg {{ type }}" role="status">{{ msg }}</p>
+  {% endfor %}
+  {% block content %}{% endblock %}
+</main>
+<footer>
+  <form method="post" action="{{ url_for('reset') }}">
+    <input type="hidden" name="token" value="{{ session.token }}">
+    <button class="plain">Mulai sebagai pembeli baru</button>
+  </form>
+</footer>
+</body>
+</html>
